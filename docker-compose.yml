@@ -1,37 +1,4 @@
 services:
-  traefik:
-    image: traefik:v3.5
-    restart: unless-stopped
-    command:
-      - --global.checknewversion=false
-      - --global.sendanonymoususage=false
-      - --providers.docker=true
-      - --providers.docker.exposedbydefault=false
-      - --entrypoints.web.address=:80
-      - --entrypoints.websecure.address=:443
-      - --entrypoints.web.http.redirections.entrypoint.to=websecure
-      - --entrypoints.web.http.redirections.entrypoint.scheme=https
-      - --entrypoints.web.http.redirections.entrypoint.permanent=true
-      - --certificatesresolvers.le.acme.email=${ACME_EMAIL}
-      - --certificatesresolvers.le.acme.storage=/letsencrypt/acme.json
-      - --certificatesresolvers.le.acme.dnsChallenge.provider=cloudflare
-      - --certificatesresolvers.le.acme.dnsChallenge.resolvers=1.1.1.1:53,8.8.8.8:53
-      - --accesslog=true
-      - --accesslog.fields.headers.names.CF-Connecting-IP=keep
-      - --accesslog.fields.headers.names.User-Agent=keep
-    environment:
-      CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN}
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - traefik-letsencrypt:/letsencrypt
-    networks:
-      - edge
-    security_opt:
-      - no-new-privileges:true
-
   web:
     build:
       context: .
@@ -43,14 +10,14 @@ services:
       api:
         condition: service_healthy
     networks:
-      - edge
+      - traefik-network
     labels:
       - traefik.enable=true
-      - traefik.docker.network=link-quiz-edge
+      - traefik.docker.network=${TRAEFIK_DOCKER_NETWORK:-traefik-network}
       - traefik.http.routers.web.rule=Host(`${DOMAIN}`)
       - traefik.http.routers.web.entrypoints=websecure
       - traefik.http.routers.web.tls=true
-      - traefik.http.routers.web.tls.certresolver=le
+      - traefik.http.routers.web.tls.certresolver=letsencrypt
       - traefik.http.routers.web.priority=10
       - traefik.http.routers.web.middlewares=sec-headers@docker,compress@docker
       - traefik.http.services.web.loadbalancer.server.port=80
@@ -84,15 +51,15 @@ services:
       db:
         condition: service_healthy
     networks:
-      - edge
+      - traefik-network
       - internal
     labels:
       - traefik.enable=true
-      - traefik.docker.network=link-quiz-edge
+      - traefik.docker.network=${TRAEFIK_DOCKER_NETWORK:-traefik-network}
       - traefik.http.routers.api.rule=Host(`${DOMAIN}`) && PathPrefix(`/api`)
       - traefik.http.routers.api.entrypoints=websecure
       - traefik.http.routers.api.tls=true
-      - traefik.http.routers.api.tls.certresolver=le
+      - traefik.http.routers.api.tls.certresolver=letsencrypt
       - traefik.http.routers.api.priority=100
       - traefik.http.routers.api.middlewares=sec-headers@docker,compress@docker,api-ratelimit@docker
       - traefik.http.services.api.loadbalancer.server.port=3001
@@ -170,17 +137,16 @@ services:
       api:
         condition: service_healthy
     networks:
-      - edge
       - internal
     restart: "no"
 
 volumes:
   mysql-data:
-  traefik-letsencrypt:
 
 networks:
-  edge:
-    name: link-quiz-edge
+  traefik-network:
+    name: ${TRAEFIK_DOCKER_NETWORK:-traefik-network}
+    external: true
   internal:
     name: link-quiz-internal
     internal: true
