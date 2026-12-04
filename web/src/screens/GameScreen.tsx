@@ -12,6 +12,7 @@ import { audio } from "../audio/AudioEngine";
 import { OutcomeArt } from "../components/OutcomeArt";
 import { TimerBar } from "../components/TimerBar";
 import { DIFFICULTY_LABEL, formatScore } from "../utils/format";
+import { highlightUrl } from "../utils/urlHighlight";
 
 type Phase =
   | "loading"
@@ -27,6 +28,8 @@ interface FailureState {
   reason: string | null;
   isSafe: boolean | null;
   url: string | null;
+  category: string;
+  sourceDomain: string;
 }
 
 interface GameScreenProps {
@@ -269,6 +272,8 @@ export function GameScreen({
       reason: null,
       isSafe: null,
       url: question.url,
+      category: question.category,
+      sourceDomain: question.source_domain,
     });
     audio.timeout();
     setPhase("failure");
@@ -328,6 +333,8 @@ export function GameScreen({
             reason: response.reason,
             isSafe: response.is_safe,
             url: question.url,
+            category: question.category,
+            sourceDomain: question.source_domain,
           });
           audio.playOutcome(presentationKey);
           setPhase("failure");
@@ -552,19 +559,6 @@ export function GameScreen({
   }, [pauseGame, resumeGame, submit]);
 
   useEffect(() => {
-    if (phase !== "failure" || !pendingResult) {
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      if (!advancedRef.current) {
-        advancedRef.current = true;
-        onFinishRef.current(pendingResult);
-      }
-    }, 4500);
-    return () => window.clearTimeout(timer);
-  }, [pendingResult, phase]);
-
-  useEffect(() => {
     return () => {
       advancedRef.current = true;
       if (advanceTimeoutRef.current !== null) {
@@ -575,6 +569,15 @@ export function GameScreen({
 
   const copy = failure ? failureCopy(failure.pattern) : null;
   const isSafeAnswer = failure?.isSafe;
+  const urlSegments =
+    failure?.url !== null && failure?.url !== undefined
+      ? highlightUrl(
+          failure.url,
+          failure.category,
+          failure.sourceDomain,
+        )
+      : [];
+  const hasUrlHighlight = urlSegments.some((segment) => segment.highlighted);
   const timerLevel =
     remainingMs <= 3000 ? "danger" : remainingMs <= 5000 ? "warn" : "calm";
 
@@ -720,13 +723,36 @@ export function GameScreen({
             <h2>{copy.title}</h2>
             <p className="failure-description">{copy.description}</p>
             <div className="failure-facts">
-              {isSafeAnswer !== null && isSafeAnswer !== undefined ? (
-                <span
-                  className={`fact ${isSafeAnswer ? "fact-safe" : "fact-unsafe"}`}
-                >
-                  このURLは{isSafeAnswer ? "安全" : "危険"}でした
-                </span>
+              {failure.url ? (
+                <div className="failure-url">
+                  <span className="failure-url-label">問題のURL</span>
+                  <p className="failure-url-text">
+                    {urlSegments.map((segment, index) =>
+                      segment.highlighted ? (
+                        <mark className="url-highlight" key={index}>
+                          {segment.text}
+                        </mark>
+                      ) : (
+                        <span key={index}>{segment.text}</span>
+                      ),
+                    )}
+                  </p>
+                </div>
               ) : null}
+              <div className="failure-meta">
+                {isSafeAnswer !== null && isSafeAnswer !== undefined ? (
+                  <span
+                    className={`fact ${isSafeAnswer ? "fact-safe" : "fact-unsafe"}`}
+                  >
+                    このURLは{isSafeAnswer ? "安全" : "危険"}でした
+                  </span>
+                ) : null}
+                {hasUrlHighlight ? (
+                  <span className="highlight-note">
+                    ハイライト部分に注意
+                  </span>
+                ) : null}
+              </div>
               {failure.reason ? (
                 <p className="failure-reason">{failure.reason}</p>
               ) : (
@@ -758,8 +784,6 @@ export function GameScreen({
             </div>
             {finishError ? (
               <p className="inline-error">{finishError}</p>
-            ) : pendingResult ? (
-              <p className="auto-note">まもなく結果画面へ進みます</p>
             ) : null}
           </div>
         </div>
