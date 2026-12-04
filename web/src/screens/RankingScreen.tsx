@@ -15,6 +15,7 @@ import {
 interface RankingScreenProps {
   playerId: string;
   initialDifficulty?: Difficulty;
+  onDifficultyChange?: (difficulty: Difficulty) => void;
   onBack: () => void;
 }
 
@@ -61,6 +62,7 @@ function SelfBestCard({ entry }: { entry: RankingEntry }) {
 export function RankingScreen({
   playerId,
   initialDifficulty = 1,
+  onDifficultyChange,
   onBack,
 }: RankingScreenProps) {
   const [difficulty, setDifficulty] = useState<Difficulty>(initialDifficulty);
@@ -68,6 +70,10 @@ export function RankingScreen({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+
+  useEffect(() => {
+    setDifficulty(initialDifficulty);
+  }, [initialDifficulty]);
 
   useEffect(() => {
     let active = true;
@@ -125,8 +131,12 @@ export function RankingScreen({
             aria-selected={difficulty === tab}
             className={difficulty === tab ? "tab active" : "tab"}
             onClick={() => {
+              if (tab === difficulty) {
+                return;
+              }
               audio.click();
               setDifficulty(tab);
+              onDifficultyChange?.(tab);
             }}
           >
             {DIFFICULTY_LABEL[tab]}
