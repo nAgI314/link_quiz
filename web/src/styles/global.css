@@ -239,7 +239,7 @@ p {
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.28em;
 }
@@ -383,7 +383,7 @@ p {
 .count {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 500;
 }
 
@@ -416,7 +416,7 @@ p {
 .field-help {
   margin: 0;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
 }
 
 .field-error {
@@ -435,7 +435,7 @@ kbd {
   background: rgba(255, 255, 255, 0.05);
   color: #dceaf5;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   line-height: 1.2;
 }
 
@@ -495,7 +495,7 @@ kbd {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.035);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
 }
 
 .start-card {
@@ -531,7 +531,7 @@ kbd {
   background: rgba(0, 0, 0, 0.26);
   color: #c3d3e0;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -540,7 +540,7 @@ kbd {
   display: block;
   margin-bottom: 3px;
   color: var(--accent);
-  font-size: 0.55rem;
+  font-size: 0.82rem;
   letter-spacing: 0.24em;
 }
 
@@ -613,12 +613,12 @@ kbd {
 .difficulty-top span {
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
 }
 
 .difficulty-card small {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   line-height: 1.45;
 }
 
@@ -660,7 +660,7 @@ kbd {
   margin: 0;
   color: rgba(147, 169, 189, 0.72);
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 .rule-grid {
@@ -691,7 +691,7 @@ kbd {
 .rule-number {
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   letter-spacing: 0.18em;
 }
 
@@ -796,7 +796,7 @@ kbd {
   flex-wrap: wrap;
   gap: 8px 18px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
 }
 
 .self-best-stats strong {
@@ -822,7 +822,7 @@ kbd {
 }
 
 .ranking-head .muted {
-  font-size: 0.76rem;
+  font-size: 0.82rem;
 }
 
 .ranking-loading {
@@ -864,7 +864,7 @@ kbd {
   background: rgba(255, 255, 255, 0.06);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -895,7 +895,7 @@ kbd {
   border-radius: 999px;
   background: rgba(61, 220, 151, 0.18);
   color: var(--accent);
-  font-size: 0.58rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -925,7 +925,7 @@ td {
 
 thead th {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.08em;
 }
@@ -994,7 +994,7 @@ tbody th {
 
 .result-score span {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   letter-spacing: 0.16em;
 }
 
@@ -1020,7 +1020,7 @@ tbody th {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 .result-badges .best-badge {
@@ -1051,7 +1051,7 @@ tbody th {
 .result-stats span {
   display: block;
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.82rem;
 }
 
 .result-stats strong {
@@ -1132,7 +1132,7 @@ tbody th {
 .hud-label {
   display: block;
   color: var(--muted);
-  font-size: 0.58rem;
+  font-size: 0.82rem;
   letter-spacing: 0.1em;
 }
 
@@ -1164,7 +1164,7 @@ tbody th {
 
 .timer-label {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   letter-spacing: 0.14em;
 }
 
@@ -1181,7 +1181,7 @@ tbody th {
 .timer-value small {
   margin-left: 3px;
   color: var(--muted);
-  font-size: 0.36em;
+  font-size: max(0.82rem, 0.36em);
 }
 
 .timer-track {
@@ -1303,7 +1303,7 @@ tbody th {
 .url-card-badge {
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.34em;
 }
@@ -1333,7 +1333,7 @@ tbody th {
 
 .url-card-action-sub {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 500;
 }
 
@@ -1342,6 +1342,7 @@ tbody th {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
+  padding-bottom: clamp(20px, 5vh, 48px);
 }
 
 .danger-button {
@@ -1403,7 +1404,7 @@ tbody th {
 
 .danger-button small {
   color: #ff9bac;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 .game-shortcuts {
@@ -1414,7 +1415,7 @@ tbody th {
   gap: 8px;
   margin: 0;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 .game-shortcuts > span {
@@ -1867,7 +1868,7 @@ tbody th {
 .setting-row small {
   display: block;
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
 }
 
 .toggle {
@@ -1921,7 +1922,7 @@ tbody th {
 .dialog-note {
   margin: 16px 0 0;
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   text-align: center;
 }
 
@@ -2034,7 +2035,7 @@ tbody th {
 
   .header-nav > button:not(.icon-button) {
     padding: 7px 9px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
   }
 
   .page-head {
@@ -2072,7 +2073,7 @@ tbody th {
   .ranking-table th,
   .ranking-table td {
     padding: 10px 7px;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
   }
 
   .ranking-table th:nth-child(5),
