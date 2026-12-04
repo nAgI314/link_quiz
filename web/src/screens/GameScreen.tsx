@@ -60,7 +60,7 @@ function failureCopy(pattern: string): { title: string; description: string } {
     case "timeout":
       return {
         title: "時間切れ",
-        description: "制限時間内に回答できませんでした。判断を急ぎすぎても危険です。",
+        description: "URLが「もっと早く見てほしかった…」と少し寂しそう。",
       };
     default:
       return {
